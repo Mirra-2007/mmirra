@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirra M — Edge Computing, AI &amp; Full-Stack Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffeef5;
+      --surface: #ffd6e7;
+      --ink: #1a0b14;
+      --muted: #6b3b52;
+      --line: #f3b6d0;
+      --accent-pink: #ec4899;
+      --accent-mint: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-blue: #2563eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.14), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.12), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono-tag,
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.5rem;
+      background: rgba(255, 238, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: #db2777;
+      background: var(--surface);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--ink);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .toggle-btn {
+      border: 0;
+      background: transparent;
+      color: #fbcfe8;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .connect-pill,
+    .btn-dark,
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .connect-pill:hover,
+    .btn-dark:hover,
+    .btn-light:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(26, 11, 20, 0.14);
+    }
+
+    .connect-pill,
+    .btn-dark {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 0.58rem 1.2rem;
+    }
+
+    .btn-light {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.58rem 1.2rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.5rem 0;
+    }
+
+    .school-pill,
+    .badge-open {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 0.92fr;
+      gap: 2rem;
+      padding: 1.15rem 1.5rem 3.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-quote {
+      margin: 0;
+      font-size: clamp(2.05rem, 4.4vw, 4.1rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      max-width: 60ch;
+      color: var(--muted);
+      margin: 1rem 0 1.45rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .visual-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #23111c;
+      min-height: 220px;
+    }
+
+    .visual-stage svg {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+
+    .stage-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.85rem 1rem;
+      background: linear-gradient(to top, rgba(26, 11, 20, 0.92), transparent);
+      color: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+    }
+
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card,
+    .project-card,
+    .pillar-card,
+    .exp-card,
+    .skill-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-card h3,
+    .stat-card h4 {
+      margin: 0.25rem 0;
+    }
+
+    .stat-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* MARQUEE RIBBON */
+    .ribbon {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0.7rem 0;
+    }
+
+    .ribbon-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 3.5rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head h2,
+    .split-left h2,
+    .contact-hero h2 {
+      margin: 0.35rem 0 0.6rem;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-head p,
+    .split-left p {
+      max-width: 58ch;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(26, 11, 20, 0.12);
+    }
+
+    .project-visual {
+      height: 136px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.92;
+    }
+
+    .project-visual-badge {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(26, 11, 20, 0.84);
+      color: var(--surface);
+    }
+
+    .project-body {
+      padding: 1.15rem 1.25rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .project-card h3 {
+      margin: 0.55rem 0 0.4rem;
+      font-size: 1.15rem;
+    }
+
+    .project-card p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .github-banner {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ink);
+      color: var(--surface);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .github-banner .eyebrow {
+      color: #f9a8d4;
+    }
+
+    .github-banner h3 {
+      margin: 0.35rem 0 0;
+      font-size: 1.4rem;
+    }
+
+    .circle-arrow {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 214, 231, 0.35);
+      font-size: 1.2rem;
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .cards-stack,
+    .timeline,
+    .arsenal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar-card h3,
+    .exp-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    .pillar-card p,
+    .exp-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .skill-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .skill-row h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .skill-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT */
+    .contact-hero {
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .contact-hero p {
+      max-width: 48ch;
+      margin: 0.75rem auto 1.75rem;
+      color: var(--muted);
+    }
+
+    /* DARK MODE */
+    body.dark-mode {
+      --bg: #140b11;
+      --surface: #24131e;
+      --ink: #ffd6e7;
+      --muted: #e5a3c0;
+      --line: #49233a;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.16), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.1), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    body.dark-mode .topbar {
+      background: rgba(20, 11, 17, 0.94);
+    }
+
+    body.dark-mode .view-toggle {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    body.dark-mode .toggle-btn {
+      color: #e5a3c0;
+    }
+
+    body.dark-mode .toggle-btn.active {
+      background: #fbcfe8;
+      color: #140b11;
+    }
+
+    body.dark-mode .connect-pill,
+    body.dark-mode .btn-dark,
+    body.dark-mode .filter-btn.active,
+    body.dark-mode .github-banner {
+      background: #fbcfe8;
+      color: #140b11;
+      border-color: #fbcfe8;
+    }
+
+    body.dark-mode .btn-light {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    body.dark-mode .github-banner .eyebrow {
+      color: #5c2643;
+    }
+
+    body.dark-mode .circle-arrow {
+      border-color: rgba(20, 11, 17, 0.35);
+    }
+
+    /* DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 11, 17, 0.55);
+      z-index: 40;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      color: var(--ink);
+      border-left: 1px solid var(--line);
+      padding: 1.5rem;
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .drawer-head h3 {
+      margin: 0.25rem 0 0;
+      font-size: 1.5rem;
+    }
+
+    .close-drawer {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: inherit;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .drawer-copy,
+    .drawer-footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .drawer-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .drawer-form input,
+    .drawer-form textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .full-width {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .form-status {
+      min-height: 1.2rem;
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .split-section,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span>Mirra M</span>
+    </a>
+
+    <div class="view-toggle" role="group" aria-label="Theme mode">
+      <button type="button" class="toggle-btn active" data-theme="light">LIGHT</button>
+      <button type="button" class="toggle-btn" data-theme="dark">DARK</button>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/Mirra-2007" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+
+    <button type="button" class="connect-pill" id="openDrawerBtn">
+      <span class="status-dot"></span>
+      <span>Let's connect</span>
+      <span aria-hidden="true">⌄</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <div class="status-strip">
+      <span class="school-pill">B.E. CSE · Chennai Institute of Technology (2025–2029)</span>
+      <span class="badge-open">● OPEN TO RESEARCH &amp; INTERNSHIPS</span>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1 class="hero-quote">
+          From sensors and silicon to secure AI and full-stack software, I build systems that work close to people.
+        </h1>
+
+        <div class="hero-meta">
+          <span>EDGE COMPUTING</span>
+          <span>·</span>
+          <span>AI / ML &amp; NLP</span>
+          <span>·</span>
+          <span>FULL-STACK</span>
+          <span>·</span>
+          <span>EMBEDDED &amp; IOT</span>
+        </div>
+
+        <p class="hero-sub">
+          Second-year B.E. Computer Science &amp; Engineering student at <strong>Chennai Institute of Technology</strong>.
+          Integrating hardware, ML, and secure software across edge telemetry, health AI, and web applications.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-dark">View My Work →</a>
+          <a href="#contact" class="btn-light">Contact &amp; CV</a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/Mirra-2007" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:mmmirra1023@gmail.com">Email</a>
+          <span>English · French · Tamil</span>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="visual-stage">
+          <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="stageGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b132b" />
+                <stop offset="55%" stop-color="#5c1b42" />
+                <stop offset="100%" stop-color="#1f2e3d" />
+              </linearGradient>
+            </defs>
+            <rect width="460" height="220" fill="url(#stageGrad)" />
+            <circle cx="88" cy="110" r="46" fill="none" stroke="#fbcfe8" stroke-opacity="0.65" stroke-width="1.5" />
+            <circle cx="230" cy="110" r="64" fill="none" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 5" />
+            <circle cx="372" cy="110" r="42" fill="none" stroke="#f472b6" stroke-opacity="0.7" stroke-width="1.5" />
+            <line x1="134" y1="110" x2="166" y2="110" stroke="#ffd6e7" stroke-opacity="0.6" stroke-width="1.5" />
+            <line x1="294" y1="110" x2="330" y2="110" stroke="#ffd6e7" stroke-opacity="0.6" stroke-width="1.5" />
+            <circle cx="88" cy="110" r="8" fill="#fbcfe8" />
+            <circle cx="230" cy="110" r="10" fill="#34d399" />
+            <circle cx="372" cy="110" r="8" fill="#f472b6" />
+            <path d="M24 44 H436 M24 176 H436" stroke="#ffd6e7" stroke-opacity="0.18" />
+          </svg>
+          <div class="stage-caption">
+            <span>EDGE → NLP → WEB</span>
+            <span>CIT CHENNAI</span>
+          </div>
+        </div>
+
+        <div class="stat-grid-2">
+          <div class="stat-card">
+            <span class="mono-tag">RESEARCH</span>
+            <h4>MIRRA-IoT &amp; ZEROSUS</h4>
+            <p>Edge sensing &amp; BERT child safety</p>
+          </div>
+          <div class="stat-card">
+            <span class="mono-tag">LANGUAGES</span>
+            <h4>English · French · Tamil</h4>
+            <p>Trilingual communication</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>MIRRA-IoT</span>
+        <span>ZEROSUS</span>
+        <span>Aadhaar EHR LSTM</span>
+        <span>Bubble Agriculture</span>
+        <span>decision-making web app</span>
+        <span>Aqua-Finance</span>
+        <span>Aqua-Birth</span>
+        <span>After-the-Storm-MirTan</span>
+        <span>MIRRA-IoT</span>
+        <span>ZEROSUS</span>
+        <span>Aadhaar EHR LSTM</span>
+        <span>Bubble Agriculture</span>
+        <span>decision-making web app</span>
+        <span>Aqua-Finance</span>
+        <span>Aqua-Birth</span>
+        <span>After-the-Storm-MirTan</span>
+      </div>
+    </div>
+
+    <!-- SELECTED WORK -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="eyebrow">SELECTED WORK</span>
+        <h2>SELECTED WORK</h2>
+        <p>
+          Research initiatives (MIRRA-IoT and ZEROSUS), full-stack systems, decision-making web apps, and health/finance experiments.
+        </p>
+      </div>
+
+      <div class="filter-bar" id="projectFilters">
+        <button type="button" class="filter-btn active" data-filter="all">All (8)</button>
+        <button type="button" class="filter-btn" data-filter="ai-ml">AI / ML</button>
+        <button type="button" class="filter-btn" data-filter="iot">Edge &amp; IoT</button>
+        <button type="button" class="filter-btn" data-filter="fullstack">Full Stack &amp; Web</button>
+        <button type="button" class="filter-btn" data-filter="research">Research</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+
+      <a href="https://github.com/Mirra-2007" target="_blank" rel="noopener noreferrer" class="github-banner">
+        <div>
+          <span class="eyebrow">MORE WORK</span>
+          <h3>SEE ALL ON GITHUB (Mirra-2007)</h3>
+        </div>
+        <span class="circle-arrow">→</span>
+      </a>
+    </section>
+
+    <!-- WHAT I BUILD -->
+    <section class="section split-section">
+      <div class="split-left">
+        <span class="eyebrow">WHAT I BUILD</span>
+        <h2>WHAT I BUILD</h2>
+        <p>
+          Currently studying B.E. CSE at <strong>Chennai Institute of Technology</strong>, building systems where
+          edge telemetry, AI models, and web interfaces meet.
+        </p>
+      </div>
+      <div class="split-right cards-stack">
+        <article class="pillar-card">
+          <h3>EDGE, IOT &amp; EMBEDDED SYSTEMS</h3>
+          <p>
+            Sensor-integrated monitoring and hardware-software prototypes using ESP32, Arduino, Wokwi,
+            Verilog, and MIPS fundamentals.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <h3>APPLIED AI, NLP &amp; PRIVACY</h3>
+          <p>
+            EHR extraction, textual safety, and recommendation pipelines using BERT, LSTM, PyTorch, TensorFlow,
+            Hugging Face, and MongoDB Vector Search / RAG.
+          </p>
+        </article>
+        <article class="pillar-card">
+          <h3>FULL-STACK &amp; DECISION WEB APPS</h3>
+          <p>
+            Interactive web applications, marketplaces, and data schemas built with Java, Spring Boot, React,
+            Node.js, Flask, FastAPI, PostgreSQL, and MySQL.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section split-section">
+      <div class="split-left">
+        <span class="eyebrow">EXPERIENCE</span>
+        <h2>EXPERIENCE</h2>
+        <p>
+          Research initiatives, internships, and campus leadership at Chennai Institute of Technology.
+        </p>
+      </div>
+      <div class="split-right timeline" id="experienceList"></div>
+    </section>
+
+    <!-- TECHNICAL ARSENAL -->
+    <section id="skills" class="section split-section">
+      <div class="split-left">
+        <span class="eyebrow">TECHNICAL ARSENAL</span>
+        <h2>TECHNICAL ARSENAL</h2>
+        <p>
+          Languages, hardware tools, ML/AI frameworks, databases, and spoken languages (English, French, Tamil).
+        </p>
+        <a href="https://github.com/Mirra-2007" target="_blank" rel="noopener noreferrer" class="btn-dark">
+          View GitHub Profile
+        </a>
+      </div>
+      <div class="split-right arsenal-list" id="skillsList"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-hero">
+      <span class="eyebrow">EASY TO COLLABORATE</span>
+      <h2>LET'S CONNECT</h2>
+      <p>Open to internships, research collaborations, and building hardware-aware AI &amp; full-stack systems.</p>
+      <button type="button" class="btn-dark" id="openDrawerBtnBottom">Send a Message →</button>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER CONTACT DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="contactDrawer" aria-hidden="true" aria-label="Contact Mirra M">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h3>Let's connect</h3>
+      </div>
+      <button type="button" class="close-drawer" id="closeDrawerBtn" aria-label="Close">✕</button>
+    </div>
+    <p class="drawer-copy">
+      Drop your details below for internships, research collaborations, or project inquiries.
+    </p>
+
+    <form id="contactForm" class="drawer-form">
+      <div class="form-row">
+        <input type="text" name="firstName" placeholder="First name" required />
+        <input type="text" name="lastName" placeholder="Last name" required />
+      </div>
+      <input type="email" name="email" placeholder="Email address" required />
+      <input type="text" name="org" placeholder="Organization / University" />
+      <textarea name="message" rows="4" placeholder="Message" required></textarea>
+      <button type="submit" class="btn-dark full-width">Send message →</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="drawer-footer">
+      <div>Email: <a href="mailto:mmmirra1023@gmail.com">mmmirra1023@gmail.com</a></div>
+      <div>GitHub: <a href="https://github.com/Mirra-2007" target="_blank" rel="noopener noreferrer">github.com/Mirra-2007</a></div>
+    </div>
+  </aside>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: "MIRRA-IoT",
+        year: "2026–Present",
+        badge: "EDGE + AI",
+        categories: ["iot", "research", "ai-ml"],
+        palette: ["#3b132b", "#be185d", "#fbcfe8"],
+        summary: "Sensor-integrated environmental monitoring paired with personalised skincare and haircare recommendations.",
+        tags: ["ESP32", "Arduino", "Sensors", "ML"]
+      },
+      {
+        title: "ZEROSUS",
+        year: "2026–Present",
+        badge: "SAFETY NLP",
+        categories: ["ai-ml", "research"],
+        palette: ["#4a1238", "#db2777", "#fce7f3"],
+        summary: "Secure parent-child messaging privacy and child online safety using BERT and NLP to process textual conversations.",
+        tags: ["BERT", "NLP", "Secure Software", "Privacy"]
+      },
+      {
+        title: "Aadhaar-Based Medical EHR Extraction",
+        year: "2026",
+        badge: "LSTM + LLM",
+        categories: ["ai-ml"],
+        palette: ["#271526", "#9d174d", "#fbcfe8"],
+        summary: "AI system using LSTM and LLMs to analyze Electronic Health Records, summarize patient data, and answer queries.",
+        tags: ["Python", "LSTM", "LLM", "Healthcare"]
+      },
+      {
+        title: "Bubble Agriculture",
+        year: "2026",
+        badge: "JAVA FULL-STACK",
+        categories: ["fullstack"],
+        palette: ["#1f3a2e", "#059669", "#a7f3d0"],
+        summary: "Smart agricultural resource & supply-chain marketplace connecting farmers directly with consumers and SQL data.",
+        tags: ["Java", "Web Engineering", "SQL", "Supply Chain"]
+      },
+      {
+        title: "decision-making",
+        year: "Jun 2026",
+        badge: "WEB APP",
+        categories: ["fullstack"],
+        palette: ["#391538", "#c026d3", "#f5d0fe"],
+        summary: "Interactive web application built to structure choices, weigh criteria, and support faster decisions.",
+        tags: ["Web App", "HTML/CSS/JS", "UX"]
+      },
+      {
+        title: "Aqua-Finance",
+        year: "Jun 2026",
+        badge: "FINTECH UI",
+        categories: ["fullstack"],
+        palette: ["#2b1636", "#e11d48", "#fecdd3"],
+        summary: "Interactive frontend prototype for personalized wealth tracking, login flow, and financial pattern diagnostics.",
+        tags: ["Frontend", "Analytics", "UI"]
+      },
+      {
+        title: "Aqua-Birth-Project-1",
+        year: "Oct 2026",
+        badge: "MATERNAL IOT",
+        categories: ["iot"],
+        palette: ["#1e3538", "#0d9488", "#99f6e4"],
+        summary: "Low-cost, cable-free monitoring concept supporting maternal mobility and simulated physiological observation.",
+        tags: ["Monitoring", "Edge Concept", "HealthTech"]
+      },
+      {
+        title: "After-the-Storm-MirTan",
+        year: "Dec 2026",
+        badge: "CREATIVE WEB",
+        categories: ["fullstack"],
+        palette: ["#431b2b", "#f43f5e", "#ffe4e6"],
+        summary: "A small corner of the web dedicated to reflection, accountability, and fresh starts.",
+        tags: ["HTML", "Apache 2.0", "Storytelling"]
+      }
+    ];
+
+    const EXPERIENCE = [
+      {
+        role: "Selected Research Projects — Chennai Institute of Technology",
+        period: "10 Jul 2026 – Present",
+        detail: "Computer Architecture, ML & Secure Software Engineering: leading MIRRA-IoT and ZEROSUS research initiatives."
+      },
+      {
+        role: "Full Stack Developer Intern — NeeSoft Technology Solutions",
+        period: "2 Nov 2026 – 31 Dec 2026",
+        detail: "Developed web applications with Java, React, and PostgreSQL across backend, schema design, and UI integration."
+      },
+      {
+        role: "Database Engineer Intern — Brill Soft Private Limited",
+        period: "11 May 2026 – 30 May 2026",
+        detail: "Worked on database management, structured data organisation, query handling, and reliability problem-solving."
+      },
+      {
+        role: "Campus Leadership & Content",
+        period: "2025 – Present",
+        detail: "College literature content writer, department symposium & culturals promotion teams, and TEDx sponsorship team."
+      }
+    ];
+
+    const SKILLS = [
+      {
+        num: "01",
+        title: "Languages & HDL",
+        items: "Java, Python, C++, Verilog, MIPS"
+      },
+      {
+        num: "02",
+        title: "AI / ML & Frameworks",
+        items: "NLP, LSTM, GenAI, BERT, Hugging Face, TensorFlow, PyTorch, RAG, MongoDB Vector Search"
+      },
+      {
+        num: "03",
+        title: "Embedded & Edge Tools",
+        items: "Arduino, Wokwi, ESP32, Computer Architecture, IoT"
+      },
+      {
+        num: "04",
+        title: "Full-Stack & Databases",
+        items: "React, HTML, CSS, JavaScript, Node.js, Flask, FastAPI, Spring Boot, MySQL, MongoDB, PostgreSQL"
+      },
+      {
+        num: "05",
+        title: "Spoken Languages",
+        items: "English, French, Tamil"
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function projectArt(p, idx) {
+      const [c1, c2, c3] = p.palette;
+      const offset = (idx * 29) % 140;
+      return `
+        <svg viewBox="0 0 360 136" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="360" height="136" fill="url(#g${idx})" />
+          <circle cx="${270 + (idx % 3) * 18}" cy="68" r="56" fill="${c3}" fill-opacity="0.22" />
+          <circle cx="${80 + offset * 0.4}" cy="108" r="34" fill="#ffd6e7" fill-opacity="0.16" />
+          <path d="M0 112 Q 90 ${48 + (idx % 4) * 16}, 180 86 T 360 62" fill="none" stroke="${c3}" stroke-width="2" stroke-opacity="0.7" />
+        </svg>
+      `;
+    }
+
+    function renderProjects(filter = "all") {
+      const list = filter === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.categories.includes(filter));
+
+      projectsGrid.innerHTML = list.map((p, idx) => `
+        <article class="project-card">
+          <div class="project-visual">
+            ${projectArt(p, idx)}
+            <span class="project-visual-badge">${p.badge}</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span>${p.categories.join(" / ").toUpperCase()}</span>
+              <span>${p.year}</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.summary}</p>
+            <div class="tag-list">
+              ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("experienceList").innerHTML = EXPERIENCE.map((e) => `
+      <article class="exp-card">
+        <div class="exp-top">
+          <span>${e.period}</span>
+        </div>
+        <h3>${e.role}</h3>
+        <p>${e.detail}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("skillsList").innerHTML = SKILLS.map((s) => `
+      <article class="skill-row">
+        <span class="skill-num">${s.num}</span>
+        <div>
+          <h3>${s.title}</h3>
+          <p>${s.items}</p>
+        </div>
+      </article>
+    `).join("");
+
+    // LIGHT / DARK theme toggle
+    const toggleButtons = document.querySelectorAll(".toggle-btn");
+    toggleButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.classList.toggle("dark-mode", btn.dataset.theme === "dark");
+      });
+    });
+
+    // Slide-over drawer
+    const drawer = document.getElementById("contactDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const formStatus = document.getElementById("formStatus");
+
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      backdrop.hidden = !open;
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("openDrawerBtnBottom").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${data.get("firstName")} ${data.get("lastName")}`);
+      const body = encodeURIComponent(
+        `Organization: ${data.get("org") || "N/A"}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+      );
+      window.location.href = `mailto:mmmirra1023@gmail.com?subject=${subject}&body=${body}`;
+      formStatus.textContent = "Opening your mail client to mmmirra1023@gmail.com…";
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
